@@ -79,15 +79,14 @@ dialog.activity-confirm::backdrop{background:#102b2599}
       <label>Service street address<input autocomplete="street-address" maxlength="250" name="address" required></label>
       <label>City<input autocomplete="address-level2" maxlength="100" name="city" required></label>
       <label>ZIP code (optional)<input autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" name="zip"></label>
-      <label>Service you’re interested in (optional)
-        <select name="service">
-          <option value="">Help me choose</option>
-          <option>Annual Gopher Coverage</option>
-          <option>Annual Mole Coverage</option>
-          <option>General Gopher Clearance</option>
-          <option>Single Gopher Removal</option>
-        </select>
-      </label>
+      <label>Preferred communication
+      <select name="preferred_contact">
+        <option value="">No preference selected</option>
+        <option value="text">Text</option>
+        <option value="call">Call</option>
+        <option value="email">Email</option>
+      </select>
+    </label>
     </div>
     <label>Describe the activity<textarea maxlength="2600" name="details" rows="4" placeholder="Tell us what you’re seeing and where on the property." required></textarea></label>
     <label>Soonest availability<input maxlength="250" name="availability" placeholder="For example, as soon as possible or Friday after 2 p.m." required></label>
@@ -96,9 +95,9 @@ dialog.activity-confirm::backdrop{background:#102b2599}
     <button class="btn" type="submit">Request a free estimate</button>
     <p aria-live="polite" class="small" role="status"></p>
   </form>
-  <div id="estimate-confirmation" class="estimate-confirmation" hidden tabindex="-1" aria-labelledby="estimate-confirmation-title">
+  <div id="estimate-confirmation" class="estimate-confirmation" hidden tabindex="-1" role="status" aria-live="polite" aria-labelledby="estimate-confirmation-title">
     <h3 id="estimate-confirmation-title">Estimate request received</h3>
-    <p>Thank you for considering Florida Mole Specialists. Our team will reach out shortly to confirm a day and time for your complimentary estimate.</p>
+    <p>Thank you for requesting an estimate from Florida Mole Specialists. Our office will contact you soon to confirm a day and time for your estimate.</p>
     <p class="small">Need to update your availability? Call <a href="tel:+13525153764">352-515-3764</a>.</p>
   </div>
 </section><section class="wrap" id="activity">
@@ -112,6 +111,18 @@ dialog.activity-confirm::backdrop{background:#102b2599}
     <h3 id="activity-form-title">Activity report form</h3>
     <p>You can submit this form right here. To mark locations on your saved property map, use the Customer Portal.</p>
     <label>Email address on file<input name="email" type="email" autocomplete="email" maxlength="250" required></label>
+    <div class="grid">
+      <label>First name (optional)<input name="first_name" autocomplete="given-name" maxlength="80"></label>
+      <label>Last name (optional)<input name="last_name" autocomplete="family-name" maxlength="80"></label>
+    </div>
+    <label>Preferred communication
+      <select name="preferred_contact">
+        <option value="">No preference selected</option>
+        <option value="text">Text</option>
+        <option value="call">Call</option>
+        <option value="email">Email</option>
+      </select>
+    </label>
     <label>Where are you seeing activity?<textarea name="details" maxlength="3000" placeholder="For example, along the back fence or beside the driveway." required></textarea></label>
     <div hidden><label>Leave this blank<input autocomplete="off" name="website" tabindex="-1"></label></div>
     <div class="security-widget"></div>
@@ -121,7 +132,7 @@ dialog.activity-confirm::backdrop{background:#102b2599}
   <p class="small">Need help? Call <a href="tel:+13525153764">352-515-3764</a>.</p>
 </section><dialog class="activity-confirm" id="activity-confirmation" aria-labelledby="activity-confirmation-title" aria-describedby="activity-confirmation-copy">
   <h2 id="activity-confirmation-title">Activity report received</h2>
-  <p id="activity-confirmation-copy">Thank you for reporting new activity. Our team will reach out as soon as possible to coordinate scheduling.</p>
+  <p id="activity-confirmation-copy">Thank you for reporting the new activity. Our office will contact you soon to confirm the next steps and coordinate a service visit if needed.</p>
   <form method="dialog" class="activity-confirm-actions">
     <a class="btn" href="/#top">Return to Website</a>
     <button type="submit" autofocus>Done</button>
@@ -156,7 +167,7 @@ for (const form of intakeForms) form.addEventListener('submit', async event => {
         ...data,
         request_type: form.dataset.kind,
         turnstile_token: token,
-        ...(isActivity ? {details: data.details.trim()} : {
+        ...(isActivity ? {details: data.details.trim(), full_name: [first_name,last_name].map(value=>String(value||'').trim()).filter(Boolean).join(' ')} : {
           full_name: [first_name.trim(), last_name.trim()].join(' '),
           details: data.details.trim() + '\n\nSoonest availability: ' + availability.trim(),
         }),
