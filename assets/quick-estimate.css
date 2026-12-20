@@ -100,7 +100,7 @@
   text-decoration: none;
 }
 .hero .hero-google-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; background: white; }
-.hero .hero-google-logo img { display: block; width: 16px; height: 16px; min-height: 0; }
+.hero .hero-google-logo img { display: block; width: 30px; height: 30px; min-height: 0; }
 .hero .hero-google-rating:hover .hero-google-stars { text-decoration: underline; text-underline-offset: 4px; }
 .hero .hero-google-rating:focus-visible { outline: 3px solid #ffdc8e; outline-offset: 3px; }
 .hero > img { object-position: center top; }
