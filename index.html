@@ -231,7 +231,9 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <fieldset class="intake-group">
       <legend>Contact details</legend>
       <div class="grid">
-        <label class="full">Email address on file<input name="email" type="email" autocomplete="email" maxlength="250" required></label>
+        <div id="activity-contact-guidance" class="full small">Enter the email address or phone number on your account.</div>
+        <label>Email address on file<input name="email" type="email" autocomplete="email" maxlength="250" aria-describedby="activity-contact-guidance"></label>
+        <label>Phone number on file<input name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="activity-contact-guidance"></label>
         <label>First name (optional)<input name="first_name" autocomplete="given-name" maxlength="80"></label>
         <label>Last name (optional)<input name="last_name" autocomplete="family-name" maxlength="80"></label>
         <label class="full">Preferred communication
@@ -272,7 +274,18 @@ for (const form of intakeForms) form.addEventListener('submit', async event => {
   }
   const {first_name, last_name, availability, ...data} = Object.fromEntries(new FormData(form));
   const isActivity = form.dataset.kind === 'activity';
-  const required = isActivity ? [data.email, data.details] : [first_name, last_name, availability, data.details];
+  if (isActivity && !data.email.trim() && !data.phone.trim()) {
+    status.textContent = 'Enter the email address or phone number on your account.';
+    form.elements.email.focus();
+    return;
+  }
+  if (isActivity && data.phone.trim() && (!/^[+0-9().\s-]+$/.test(data.phone.trim()) ||
+      data.phone.replace(/[^0-9]/g, '').replace(/^1([0-9]{10})$/, '$1').length !== 10)) {
+    status.textContent = 'Enter a valid 10-digit phone number.';
+    form.elements.phone.focus();
+    return;
+  }
+  const required = isActivity ? [data.details] : [first_name, last_name, availability, data.details];
   if (required.some(value => !value?.trim())) {
     status.textContent = 'Please complete all fields before submitting.';
     return;
