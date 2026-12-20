@@ -86,6 +86,27 @@
   font-weight: 600;
   line-height: 1.45;
 }
+.hero .hero-trust-summary,
+.hero .hero-partner-review { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.hero .hero-rating-score { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hero .hero-rating-score small { margin: 0; font-size: 12px; }
+.hero .hero-google-stars { color: #ffdc8e; font-size: 17px; letter-spacing: .04em; line-height: 1; }
+.hero .hero-partner-review { margin-top: 10px; }
+.hero .hero-partner-review > strong { font-size: 14px; color: var(--hero-muted); }
+.hero .hero-google-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--hero-label);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero .hero-google-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; background: white; }
+.hero .hero-google-logo img { display: block; width: 16px; height: 16px; min-height: 0; }
+.hero .hero-google-rating:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero .hero-google-rating:focus-visible { outline: 3px solid #ffdc8e; outline-offset: 3px; }
 .hero > img { object-position: center top; }
 .hero .hero-entry { gap: 14px; }
 .hero .hero-customer-actions { gap: 10px; }
