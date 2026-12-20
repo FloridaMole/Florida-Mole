@@ -1,0 +1,186 @@
+@media (max-width: 720px) {
+  .hero > div {
+    padding: 30px clamp(18px, 5.45vw, 35px) 30px;
+  }
+  .hero > div > .eyebrow {
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: .08em;
+  }
+  .hero > div > span.eyebrow {
+    display: block;
+  }
+  .hero h1 {
+    margin: 10px 0 16px;
+    font-size: clamp(32px, 8.2vw, 43px);
+    line-height: 1.1;
+    letter-spacing: -.026em;
+    text-wrap: pretty;
+  }
+  .hero > div > p.eyebrow {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: .06em;
+  }
+  .hero > div > p:not(.eyebrow) {
+    margin: 0;
+    color: #e7effd;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .hero .hero-customer-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hero .hero-customer-actions .btn {
+    min-height: 46px;
+    padding: 9px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .hero .portal-badge {
+    min-height: 52px;
+    padding: 10px 12px;
+  }
+  .hero .portal-badge strong {
+    font-size: 15px;
+  }
+}
+
+.hero {
+  --hero-background: #152d4f;
+  --hero-heading: #ffffff;
+  --hero-label: #f4f7fb;
+  --hero-copy: #e3ebf7;
+  --hero-muted: #c7d3e4;
+  --hero-primary: #d6e6ff;
+  --hero-primary-ink: #132949;
+  --hero-outline: #708bb0;
+  --hero-portal: #1c385e;
+  --hero-line: #6684ad;
+  color: var(--hero-heading);
+  background: var(--hero-background);
+}
+.hero h1 { color: var(--hero-heading); }
+.hero .eyebrow {
+  color: var(--hero-label);
+  letter-spacing: .085em;
+}
+.hero > div > p.eyebrow {
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.hero > div > p:not(.eyebrow) { color: var(--hero-copy); }
+.hero .hero-trust {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: 24px 0 22px;
+  padding: 0;
+  display: block;
+}
+.hero .hero-trust strong {
+  display: block;
+  color: var(--hero-label);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.hero .hero-trust small {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--hero-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.hero .hero-trust strong:last-child {
+  margin-top: 12px;
+  color: var(--hero-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.hero .hero-entry { gap: 14px; }
+.hero .hero-customer-actions .btn { border-radius: 8px; }
+.hero .hero-customer-actions .btn:first-child {
+  background: var(--hero-primary);
+  color: var(--hero-primary-ink);
+}
+.hero .hero-customer-actions .btn.outline {
+  border-color: var(--hero-outline);
+  color: var(--hero-copy);
+}
+.hero .portal-badge {
+  border-color: var(--hero-outline);
+  background: var(--hero-portal);
+  color: var(--hero-heading);
+}
+.hero .portal-badge:hover { filter: brightness(1.1); }
+.hero .portal-badge :is(small,.portal-signin) { color: var(--hero-muted); }
+.hero .hero-entry .btn:hover { filter: brightness(1.08); }
+
+@media (max-width: 720px) {
+  .hero .hero-trust { margin: 20px 0 21px; }
+  .hero .hero-trust strong { font-size: 15px; }
+  .hero .hero-trust small { font-size: 14px; }
+  .hero .hero-trust strong:last-child { margin-top: 12px; font-size: 13px; }
+}
+.hero[data-treatment="rules"] {
+  --hero-label: #f4f7fb;
+  --hero-muted: #d2dded;
+}
+.hero[data-treatment="rules"] .hero-trust {
+  border-top: 1px solid var(--hero-line);
+  border-bottom: 1px solid var(--hero-line);
+  padding: 14px 0;
+}
+
+.intake .intake-group {
+  min-width: 0;
+  margin: 0 0 17px;
+  padding: 13px 15px 14px;
+  border: 1px solid #ccd9ec;
+  border-radius: 8px;
+}
+.intake .intake-group > legend {
+  max-width: 100%;
+  padding: 0 6px;
+  color: #132949;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.intake .intake-group .grid {
+  gap: 12px 14px;
+}
+.intake .intake-group label {
+  min-width: 0;
+}
+.intake .intake-group :is(input, select, textarea) {
+  margin: 4px 0 0;
+}
+.intake .intake-group .full {
+  grid-column: 1 / -1;
+}
+.intake .intake-group textarea {
+  display: block;
+  min-height: 98px;
+  resize: vertical;
+}
+.activity-intake .map-guidance {
+  margin: 6px 0 14px;
+  color: #455a76;
+  font-size: .9rem;
+}
+.activity-intake .map-guidance strong {
+  color: #132949;
+}
+@media (max-width: 720px) {
+  .intake .intake-group {
+    padding: 11px 12px 12px;
+    margin-bottom: 13px;
+  }
+  .intake .intake-group .grid {
+    gap: 10px;
+  }
+}
