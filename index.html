@@ -122,11 +122,11 @@ dialog.activity-confirm::backdrop{background:#13294999}
   </div>
   <form class="intake activity-intake" id="activity-report-form" data-kind="activity" aria-labelledby="activity-form-title">
     <h3 id="activity-form-title">Activity report form</h3>
-    <p class="map-guidance"><strong>Map optional.</strong> A written description is enough. To mark locations on your saved property map, use the Customer Portal.</p>
+    <p class="map-guidance" id="activity-map-guidance"><strong>Map optional.</strong> A written description is enough. To mark locations on your saved property map, use the Customer Portal.</p>
     <fieldset class="intake-group">
       <legend>Activity location</legend>
       <div class="grid">
-        <label class="full">Where are you seeing activity?<textarea name="details" maxlength="3000" placeholder="For example, along the back fence or beside the driveway." required></textarea></label>
+        <label class="full">Where are you seeing activity?<textarea name="details" aria-describedby="activity-map-guidance" maxlength="3000" placeholder="For example, along the back fence or beside the driveway." required></textarea></label>
       </div>
     </fieldset>
     <fieldset class="intake-group">
